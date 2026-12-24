@@ -20,7 +20,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Throws on a setup that can never work, so the app finds out when it starts.
 export function check({ service = 'claude', model, maxTokens, effort }) {
-  if (service !== 'claude' && service !== 'openai') throw new Error(`ask-kit: service must be 'claude' or 'openai', not '${service}'`);
+  if (service !== 'claude' && service !== 'openai') throw new Error(`ask-kit: unknown service '${service}'. Use 'claude' or 'openai'.`);
   if (service !== 'openai') return;
   if (!model) throw new Error("ask-kit: service 'openai' needs a model");
   // services name these fields differently, and some reject them
@@ -100,7 +100,7 @@ async function callOpenAI({ key, base, rules, list, now, tools, model, ms = 4000
   const url = `${(base || BASE.openai).replace(/\/+$/, '')}/chat/completions`;
   const body = JSON.stringify({
     model,
-    // one system message, because some models accept no second one
+    // rules and list go in one system message, to keep the request as plain as it can be
     messages: [{ role: 'system', content: `${rules}\n\n${list}` }, { role: 'user', content: now }],
     tools: tools.map((t) => ({ type: 'function', function: { name: t.name, description: t.description, parameters: t.input_schema } })),
     ...more,
@@ -124,10 +124,10 @@ async function callOpenAI({ key, base, rules, list, now, tools, model, ms = 4000
     }
     const choice = d?.choices?.[0], message = choice?.message, ended = choice?.finish_reason;
     if (message?.refusal || ended === 'content_filter') throw fail('openai', 'refused');
-    // exactly one call, and the model ended on it: some services say 'stop' there. 'length' means it was cut off.
+    // exactly one call, and the model ended on it. 'stop' counts too, for a service that ends a call that way. 'length' means it was cut off.
     const calls = message?.tool_calls;
     if ((ended !== 'tool_calls' && ended !== 'stop') || calls?.length !== 1) throw fail('openai', 'broken', `${String(ended).slice(0, 40)}, ${calls?.length || 0} calls`);
-    const call = calls[0].function, input = typeof call?.arguments === 'string' ? parse(call.arguments) : undefined;
+    const call = calls[0]?.function,input = typeof call?.arguments === 'string' ? parse(call.arguments) : undefined;
     if (!call?.name || !isObject(input)) throw fail('openai', 'broken', 'arguments');
     return { tool: call.name, input, usage: d.usage || {} };
   }

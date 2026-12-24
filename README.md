@@ -69,6 +69,8 @@ Things to know about the OpenAI form:
 - Check that your model takes tools in this format. OpenAI's own guides, read on 2026-12-24, say that from GPT-5.4 it takes tools only with
   `reasoning_effort: 'none'`, and that GPT-6 Astra and GPT-6.1 Sol
   [do not take tools in it](https://developers.openai.com/api/docs/guides/migrate-to-responses). ask-kit does not speak OpenAI's Responses API.
+- `rules` and `list` go in a `system` message. OpenAI's reference says `developer` messages replace `system` messages on its current
+  reasoning models. It does not say that `system` is refused, and this was not tried.
 - ask-kit sends only `model`, `messages` and `tools`. Everything else goes in `body`, under the names your service uses.
 - No reply limit is sent. To set one, put your service's field in `body`, such as `max_completion_tokens` or `max_tokens`.
 - A reply with two tool calls counts as no usable answer, and nothing runs. If your service takes `parallel_tool_calls: false`, send it.
