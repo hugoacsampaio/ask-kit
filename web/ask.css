@@ -1,0 +1,12 @@
+/* A plain look for the ask field and its answer. An app with a design of its own passes its own class names and leaves this file out. */
+.ask-bar{display:flex;align-items:center;gap:8px;min-width:0;margin:0}
+.ask-field{flex:1;display:flex;align-items:center;gap:8px;min-width:0;height:48px;padding:0 6px 0 16px;border:1px solid currentColor;border-radius:24px;box-sizing:border-box}
+.ask-field input{flex:1;min-width:0;width:0;height:100%;border:0;outline:0;background:none;color:inherit;font:inherit;font-size:16px;text-overflow:ellipsis} /* 16 px: under it an iPhone zooms the page */
+.ask-field:focus-within{outline:2px solid}
+.ask-go,.ask-close,.ask-picks button{min-height:44px;padding:0 14px;border:1px solid currentColor;border-radius:22px;background:none;color:inherit;font:inherit;cursor:pointer}
+.ask-go{min-height:36px}
+.ask-close{border-color:transparent}
+.ask-headline b{display:block;font-size:1.5em}
+.ask-sub{display:block;opacity:.75}
+.ask-dot{display:inline-block;width:.5em;height:.5em;margin-right:.3em;border-radius:50%;background:#c0392b}
+.ask-picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}

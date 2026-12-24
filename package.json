@@ -1,0 +1,32 @@
+{
+  "name": "ask-kit",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "An ask field for your app: type or dictate, Claude picks from the actions you allow, your app does them.",
+  "license": "MIT",
+  "author": "Hugo Sampaio",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hugoacsampaio/ask-kit.git"
+  },
+  "exports": {
+    "./server": "./server/index.mjs",
+    "./web": "./web/index.tsx",
+    "./styles.css": "./web/ask.css"
+  },
+  "files": [
+    "server",
+    "web"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  }
+}
