@@ -1,8 +1,8 @@
 {
   "name": "ask-kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
-  "description": "An ask field for your app: type or dictate, Claude picks from the actions you allow, your app does them.",
+  "description": "An ask field for your app, with your own AI key (Claude's API or OpenAI's chat format): the model picks from the actions you allow, your app does them.",
   "license": "MIT",
   "author": "Hugo Sampaio",
   "repository": {
@@ -18,6 +18,9 @@
     "server",
     "web"
   ],
+  "scripts": {
+    "test": "node --test test/model.test.mjs"
+  },
   "engines": {
     "node": ">=22"
   },

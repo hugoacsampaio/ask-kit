@@ -1,6 +1,6 @@
 // One ask in, one answer out. The app's own free answer comes first; any other ask goes to the model, within the limits.
 // What the app may show the model and what it may do stay in the app's own functions (see the README).
-import { broken, callModel } from './model.mjs';
+import { broken, callModel, check } from './model.mjs';
 
 export { broken, callModel, MODEL } from './model.mjs';
 
@@ -17,7 +17,10 @@ export const MESSAGES = {
 // letters: the longest ask. asks in windowMs: how many asks one person may send to the model, so a stuck shortcut stops.
 export const LIMITS = { letters: 500, asks: 60, windowMs: 5 * 60000 };
 
-export function makeAsk({ key, base, model, maxTokens, effort, timeoutMs, limits, messages } = {}) {
+// service: 'claude', or 'openai' for OpenAI's chat format, which other services accept too. base: another address.
+// body: more fields for every request to the model, as the service names them.
+export function makeAsk({ key, service = 'claude', base, model, maxTokens, effort, body, timeoutMs, limits, messages } = {}) {
+  check({ service, model, maxTokens, effort });
   const most = { ...LIMITS, ...limits }, words = { ...MESSAGES, ...messages };
   const lately = new Map(); // person -> when their last asks went to the model
 
@@ -37,8 +40,8 @@ export function makeAsk({ key, base, model, maxTokens, effort, timeoutMs, limits
     lately.set(who, [...asks, t0]);
     try {
       const { rules, list, now, tools } = await prompt(said);
-      const got = await callModel({ key, base, model, maxTokens, effort, ms: timeoutMs, rules, list, now, tools });
-      if (!tools.some((t) => t.name === got.tool)) throw broken(); // a tool that was not offered is never run
+      const got = await callModel({ key, service, base, model, maxTokens, effort, body, ms: timeoutMs, rules, list, now, tools });
+      if (!tools.some((t) => t.name === got.tool)) throw broken(service); //a tool that was not offered is never run
       const answer = await act(got);
       note({ by: 'model', answer, usage: got.usage });
       return answer;
